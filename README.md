@@ -50,7 +50,7 @@ No model scores "urgency" or "priority." Every flag traces to a date, a statutor
 
 ```mermaid
 flowchart TD
-    A[React frontend] -->|POST /cases/upload-url| B[API Gateway]
+    A[Web frontend] -->|POST /cases/upload-url| B[API Gateway]
     B --> C[upload_url Lambda]
     C -->|presigned URL| A
     A -->|direct PUT| D[(S3)]
@@ -174,11 +174,14 @@ python scripts/seed_statutes.py data/statutes_extended.csv <StatutesTable-name>
 
 ### Frontend
 
+The frontend is plain HTML, CSS and JavaScript, so there is nothing to install or build. Serve the folder over HTTP:
+
 ```bash
 cd frontend
-npm install
-npm run dev
+python -m http.server 8000
 ```
+
+Then open <http://localhost:8000>. You need an account to sign in.
 
 See [`frontend/README.md`](frontend/README.md) for pointing it at a backend, signing in and running it locally.
 
@@ -194,7 +197,7 @@ backend/
   scripts/          seed_statutes.py
   data/             statutes_extended.csv (24 sourced sections)
   eval/             run_eval.py — accuracy harness
-frontend/           React + Vite
+frontend/           static HTML, CSS and JavaScript (no build step)
 docs/               deployment, evaluation, dataset and model notes
 ```
 
