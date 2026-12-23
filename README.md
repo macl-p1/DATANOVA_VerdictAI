@@ -6,7 +6,7 @@
 
 Upload a case document. Get a flag if the accused has been in custody longer than the law allows — and a ready-to-file bail application if they have.
 
-[Live demo](#) · [Demo video (3 min)](#) · [Architecture](#architecture)
+[Architecture](#architecture) · [Run the frontend](frontend/README.md) · [Limitations](#limitations)
 
 Built for [AWS First Commit](https://www.wemakedevs.org/aws/first-commit), Bharat Builds Tour · Ship It track
 
@@ -180,7 +180,7 @@ npm install
 npm run dev
 ```
 
-See [`docs/FRONTEND_INTEGRATION.md`](docs/FRONTEND_INTEGRATION.md) for the full API contract — endpoints, request/response shapes, the upload-then-poll pattern, and flag values.
+See [`frontend/README.md`](frontend/README.md) for pointing it at a backend, signing in and running it locally.
 
 ## Repository layout
 
@@ -195,7 +195,7 @@ backend/
   data/             statutes_extended.csv (24 sourced sections)
   eval/             run_eval.py — accuracy harness
 frontend/           React + Vite
-docs/               FRONTEND_INTEGRATION.md, architecture notes
+docs/               deployment, evaluation, dataset and model notes
 ```
 
 ## Limitations
